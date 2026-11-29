@@ -1,15 +1,15 @@
 {
   "release": {
     "releaseId": "nexrev-fleet-2026.11.7",
-    "sequence": 13,
+    "sequence": 14,
     "releaseDate": "2026-11-29",
-    "notes": "A55 rootfs 0.3.6 (dev image, delta .swu; delta chunk source over Tailscale, indexing progress bar) + nRF91 Serial Modem v2 application 2.0.2 (2.0.1 is refused by MCUboot downgrade prevention); step handlers nx_fw_a55 1.0.0 and nx_fw_nrf91 1.0.0 downloaded from the server",
+    "notes": "A55 rootfs 0.3.5 (dev image, delta .swu; delta chunk source over Tailscale, indexing progress bar) + nRF91 Serial Modem v2 application 2.0.2 (2.0.1 is refused by MCUboot downgrade prevention); step handlers nx_fw_a55 1.0.0 and nx_fw_nrf91 1.0.0 downloaded from the server",
     "components": [
       {
         "component": "a55_rootfs",
         "provider": "nexrev",
         "name": "nexus-rootfs",
-        "version": "0.3.6",
+        "version": "0.3.5",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -39,10 +39,10 @@
         "version": "v2.0.2",
         "compatibility": [
           {
-            "hw_model": "nexrev_tri_card_full"
+            "hw_model": "nexrev_tri_card_full1"
           },
           {
-            "hw_model": "nexrev_tri_card_mini"
+            "hw_model": "nexrev_tri_card_mini1"
           }
         ],
         "firmware": {
