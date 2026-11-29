@@ -1,23 +1,27 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.11.3",
-    "sequence": 10,
-    "releaseDate": "2026-11-24",
-    "notes": "A55 rootfs 0.3.4 (dev image, delta .swu) + nRF91 Serial Modem v2 application 2.0.2; step handlers nx_fw_a55 1.0.0 and nx_fw_nrf91 1.0.0 downloaded from the server",
+    "releaseId": "nexrev-fleet-2026.11.5",
+    "sequence": 11,
+    "releaseDate": "2026-11-29",
+    "notes": "A55 rootfs 0.3.5 (dev image, delta .swu) + nRF91 Serial Modem v2 application 2.0.1; step handlers nx_fw_a55 1.0.0 and nx_fw_nrf91 1.0.0 downloaded from the server",
     "components": [
       {
         "component": "a55_rootfs",
         "provider": "nexrev",
         "name": "nexus-rootfs",
-        "version": "0.3.4",
+        "version": "0.3.5",
         "compatibility": [
-          { "hw_model": "nexrev_tri_card_full" },
-          { "hw_model": "nexrev_tri_card_mini" }
+          {
+            "hw_model": "nexrev_tri_card_full"
+          },
+          {
+            "hw_model": "nexrev_tri_card_mini"
+          }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.4/nexus-rootfs-0.3.4.swu",
-          "sha256": "ec27df0465121383ae72a81f59e77b1774f929baf3212d57ddcd5d0a91f19c10",
-          "sizeBytes": 3174912
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.5/nexus-rootfs-0.3.5.swu",
+          "sha256": "9b0cdb8fb43aca190ece1c4754fce2bda954bcf34b806cd3eae83f27a7fa343d",
+          "sizeBytes": 3176960
         },
         "stepHandler": {
           "name": "nx_fw_a55",
@@ -32,20 +36,24 @@
         "component": "nrf91_app",
         "provider": "nexrev",
         "name": "nrf91-serial-modem-app",
-        "version": "v2.0.2",
+        "version": "v2.0.1",
         "compatibility": [
-          { "hw_model": "nexrev_tri_card_full" },
-          { "hw_model": "nexrev_tri_card_mini" }
+          {
+            "hw_model": "nexrev_tri_card_full"
+          },
+          {
+            "hw_model": "nexrev_tri_card_mini"
+          }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/nrf91_app/2.0.2/sm2-click-app-2.0.2.signed.bin",
-          "sha256": "a7018fd0230e47ea7478be07f83278f475fa20da38237c0ea5ff4e75bbfb2305",
-          "sizeBytes": 319096
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/nrf91_app/2.0.1/sm2-click-app-2.0.1.signed.bin",
+          "sha256": "b92c45dd14b410eab761a77becd316b73dc2e615f3bd1b259d35145da87294f7",
+          "sizeBytes": 319094
         },
         "stepHandler": {
           "name": "nx_fw_nrf91",
           "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_nrf91/1.0.0/nx_fw_nrf91.sh",
-          "sha256": "a70bf1fdc89f052acb005f2d67b9ac283e60af62deb7046a5b63249d9dd8d62d",                                                                                      
+          "sha256": "a70bf1fdc89f052acb005f2d67b9ac283e60af62deb7046a5b63249d9dd8d62d",
           "sizeBytes": 6867,
           "needsRollbackImage": false
         },
