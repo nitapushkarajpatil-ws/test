@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.11.7",
-    "sequence": 14,
+    "releaseId": "nexrev-fleet-2026.11.8",
+    "sequence": 15,
     "releaseDate": "2026-11-29",
-    "notes": "A55 rootfs 0.3.5 (dev image, delta .swu; delta chunk source over Tailscale, indexing progress bar) + nRF91 Serial Modem v2 application 2.0.2 (2.0.1 is refused by MCUboot downgrade prevention); step handlers nx_fw_a55 1.0.0 and nx_fw_nrf91 1.0.0 downloaded from the server",
+    "notes": "A55 rootfs 0.3.5 (dev image, delta .swu); nRF91 skipped (hw_model does not match any device); step handler nx_fw_a55 1.0.0 downloaded from the server",
     "components": [
       {
         "component": "a55_rootfs",
@@ -20,8 +20,8 @@
         ],
         "firmware": {
           "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.5/nexus-rootfs-0.3.5.swu",
-          "sha256": "e1b1c77acd91b98fa15b476a955aacde0b36dcfe39bd71fe3a544123fecccdbc",
-          "sizeBytes": 3175424
+          "sha256": "9b0cdb8fb43aca190ece1c4754fce2bda954bcf34b806cd3eae83f27a7fa343d",
+          "sizeBytes": 3176960
         },
         "stepHandler": {
           "name": "nx_fw_a55",
