@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.11.6",
-    "sequence": 12,
+    "releaseId": "nexrev-fleet-2026.11.7",
+    "sequence": 13,
     "releaseDate": "2026-11-29",
-    "notes": "A55 rootfs 0.3.6 (dev image, delta .swu; delta chunk source over Tailscale, indexing progress bar) + nRF91 Serial Modem v2 application 2.0.1; step handlers nx_fw_a55 1.0.0 and nx_fw_nrf91 1.0.0 downloaded from the server",
+    "notes": "A55 rootfs 0.3.6 (dev image, delta .swu; delta chunk source over Tailscale, indexing progress bar) + nRF91 Serial Modem v2 application 2.0.2 (2.0.1 is refused by MCUboot downgrade prevention); step handlers nx_fw_a55 1.0.0 and nx_fw_nrf91 1.0.0 downloaded from the server",
     "components": [
       {
         "component": "a55_rootfs",
@@ -36,7 +36,7 @@
         "component": "nrf91_app",
         "provider": "nexrev",
         "name": "nrf91-serial-modem-app",
-        "version": "v2.0.1",
+        "version": "v2.0.2",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -46,9 +46,9 @@
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/nrf91_app/2.0.1/sm2-click-app-2.0.1.signed.bin",
-          "sha256": "b92c45dd14b410eab761a77becd316b73dc2e615f3bd1b259d35145da87294f7",
-          "sizeBytes": 319094
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/nrf91_app/2.0.2/sm2-click-app-2.0.2.signed.bin",
+          "sha256": "a7018fd0230e47ea7478be07f83278f475fa20da38237c0ea5ff4e75bbfb2305",
+          "sizeBytes": 319096
         },
         "stepHandler": {
           "name": "nx_fw_nrf91",
