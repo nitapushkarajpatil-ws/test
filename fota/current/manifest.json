@@ -1,15 +1,15 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.11.8",
-    "sequence": 15,
-    "releaseDate": "2026-11-29",
-    "notes": "A55 rootfs 0.3.5 (dev image, delta .swu); nRF91 skipped (hw_model does not match any device); step handler nx_fw_a55 1.0.0 downloaded from the server",
+    "releaseId": "nexrev-fleet-2026.11.9",
+    "sequence": 16,
+    "releaseDate": "2026-11-30",
+    "notes": "A55 rootfs 0.3.6 (dev image, delta .swu); its zchunk delta source is in git (Git LFS) at fota/current/delta/a55/, so boards fetch missing chunks from GitHub instead of a laptop; nRF91 skipped (hw_model does not match any device)",
     "components": [
       {
         "component": "a55_rootfs",
         "provider": "nexrev",
         "name": "nexus-rootfs",
-        "version": "0.3.5",
+        "version": "0.3.6",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -19,9 +19,9 @@
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.5/nexus-rootfs-0.3.5.swu",
-          "sha256": "9b0cdb8fb43aca190ece1c4754fce2bda954bcf34b806cd3eae83f27a7fa343d",
-          "sizeBytes": 3176960
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.6/nexus-rootfs-0.3.6.swu",
+          "sha256": "e1b1c77acd91b98fa15b476a955aacde0b36dcfe39bd71fe3a544123fecccdbc",
+          "sizeBytes": 3175424
         },
         "stepHandler": {
           "name": "nx_fw_a55",
