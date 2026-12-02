@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.1",
-    "sequence": 19,
+    "releaseId": "nexrev-fleet-2026.12.2",
+    "sequence": 20,
     "releaseDate": "2026-12-02",
-    "notes": "A55 rootfs 0.3.8: M33 runs the hello/ping/version demo (default firmware 1.0.0) instead of nx-ctrl/nx-ipcd; /lib/firmware/cargt_m33_latest.elf -> /data/firmware/m33/latest.elf for M33 OTA updates; nRF91 disabled (hw_model does not match any device)",
+    "notes": "A55 rootfs 0.3.8 (rebuilt): M33 hello/ping/version demo (default 1.0.0) instead of nx-ctrl/nx-ipcd, /lib/firmware/cargt_m33_latest.elf -> /data/firmware/m33/latest.elf; nx-fw-update a55 runs swupdate-client without the caller's RUNTIME_DIRECTORY/TMPDIR (sequence 19 failed on that); nRF91 disabled",
     "components": [
       {
         "component": "a55_rootfs",
@@ -20,8 +20,8 @@
         ],
         "firmware": {
           "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.8/nexus-rootfs-0.3.8.swu",
-          "sha256": "7d6eb26d8546c39e45eb1b7219a0ad2f5ed6b2b4c6a11cefcee200be740ad11a",
-          "sizeBytes": 3173376
+          "sha256": "14a113bc6f29f788ac5d090ffcb61689f77b589385ba1d439ba9e0427ccbd3d1",
+          "sizeBytes": 3172864
         },
         "stepHandler": {
           "name": "nx_fw_a55",
