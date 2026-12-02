@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.2",
-    "sequence": 20,
+    "releaseId": "nexrev-fleet-2026.12.3",
+    "sequence": 21,
     "releaseDate": "2026-12-02",
-    "notes": "A55 rootfs 0.3.8 (rebuilt): M33 hello/ping/version demo (default 1.0.0) instead of nx-ctrl/nx-ipcd, /lib/firmware/cargt_m33_latest.elf -> /data/firmware/m33/latest.elf; nx-fw-update a55 runs swupdate-client without the caller's RUNTIME_DIRECTORY/TMPDIR (sequence 19 failed on that); nRF91 disabled",
+    "notes": "M33 firmware 1.0.1 (component m33_fw, step handler nx_fw_m33 1.0.0, no reboot); A55 rootfs 0.3.8 unchanged; nRF91 disabled",
     "components": [
       {
         "component": "a55_rootfs",
@@ -55,6 +55,33 @@
           "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_nrf91/1.0.1/nx_fw_nrf91.sh",
           "sha256": "49267a54201d73af571d521bca8cb47260cdc837ae70919ef9f47b2e8c64ef7a",
           "sizeBytes": 10026,
+          "needsRollbackImage": false
+        },
+        "rebootRequired": false
+      },
+      {
+        "component": "m33_fw",
+        "provider": "nexrev",
+        "name": "cargt-m33-command-demo",
+        "version": "1.0.1",
+        "compatibility": [
+          {
+            "hw_model": "nexrev_tri_card_full"
+          },
+          {
+            "hw_model": "nexrev_tri_card_mini"
+          }
+        ],
+        "firmware": {
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.1/cargt_m33_command_demo-1.0.1.elf",
+          "sha256": "9b11f6169a9af62cebb3abcec4ff95c67ae3d457f6a41185f3444d171eb959a2",
+          "sizeBytes": 88600
+        },
+        "stepHandler": {
+          "name": "nx_fw_m33",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_m33/1.0.0/nx_fw_m33.sh",
+          "sha256": "26092a7e21747f4358575abe1e85bc0572c90280db4279e2980934753d2d3914",
+          "sizeBytes": 10220,
           "needsRollbackImage": false
         },
         "rebootRequired": false
