@@ -1,7 +1,7 @@
 {
   "release": {
     "releaseId": "nexrev-fleet-2026.12.1",
-    "sequence": 18,
+    "sequence": 19,
     "releaseDate": "2026-12-02",
     "notes": "A55 rootfs 0.3.8: M33 runs the hello/ping/version demo (default firmware 1.0.0) instead of nx-ctrl/nx-ipcd; /lib/firmware/cargt_m33_latest.elf -> /data/firmware/m33/latest.elf for M33 OTA updates; nRF91 disabled (hw_model does not match any device)",
     "components": [
