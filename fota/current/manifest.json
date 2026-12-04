@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.5",
-    "sequence": 23,
+    "releaseId": "nexrev-fleet-2026.12.4",
+    "sequence": 22,
     "releaseDate": "2026-12-02",
-    "notes": "M33 firmware 1.0.3 (component m33_fw, step handler nx_fw_m33 1.0.0, no reboot); A55 rootfs 0.3.8 unchanged; nRF91 disabled",
+    "notes": "M33 firmware 1.0.2 (component m33_fw, step handler nx_fw_m33 1.0.0, no reboot); A55 rootfs 0.3.8 unchanged; nRF91 disabled",
     "components": [
       {
         "component": "a55_rootfs",
@@ -63,7 +63,7 @@
         "component": "m33_fw",
         "provider": "nexrev",
         "name": "cargt-m33-command-demo",
-        "version": "1.0.3",
+        "version": "1.0.2",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -73,8 +73,8 @@
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.3/cargt_m33_command_demo-1.0.3.elf",
-          "sha256": "6eb29c5af8ad965eb414467241489a3e0274c062fa35558c0be072d5936f6bfe",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.2/cargt_m33_command_demo-1.0.2.elf",
+          "sha256": "5418439f939835345c968525461b7abb99393a0ff6d2dc666bfab71c653961ac",
           "sizeBytes": 88600
         },
         "stepHandler": {
