@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.6",
-    "sequence": 24,
+    "releaseId": "nexrev-fleet-2026.12.7",
+    "sequence": 25,
     "releaseDate": "2026-12-04",
-    "notes": "M33 firmware 1.0.2; A55 rootfs 0.3.8 unchanged; nRF91 disabled (enabled: false)",
+    "notes": "M33 firmware 1.0.3 for the Comms card only (nexrev_comms_card)",
     "components": [
       {
         "component": "a55_rootfs",
@@ -64,18 +64,15 @@
         "component": "m33_fw",
         "provider": "nexrev",
         "name": "cargt-m33-command-demo",
-        "version": "1.0.2",
+        "version": "1.0.3",
         "compatibility": [
           {
-            "hw_model": "nexrev_tri_card_full"
-          },
-          {
-            "hw_model": "nexrev_tri_card_mini"
+            "hw_model": "nexrev_comms_card"
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.2/cargt_m33_command_demo-1.0.2.elf",
-          "sha256": "5418439f939835345c968525461b7abb99393a0ff6d2dc666bfab71c653961ac",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.3/cargt_m33_command_demo-1.0.3.elf",
+          "sha256": "6eb29c5af8ad965eb414467241489a3e0274c062fa35558c0be072d5936f6bfe",
           "sizeBytes": 88600
         },
         "stepHandler": {
