@@ -1,15 +1,15 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.13",
-    "sequence": 26,
+    "releaseId": "nexrev-fleet-2026.12.14",
+    "sequence": 27,
     "releaseDate": "2026-12-13",
-    "notes": "A55 rootfs 0.3.10 squashfs+verity zchunk delta from 0.3.9 (timing test)",
+    "notes": "A55 rootfs 0.3.11 squashfs+verity zchunk delta from 0.3.10, chunks fetched by SWUpdate from GitHub (timing test)",
     "components": [
       {
         "component": "a55_rootfs",
         "provider": "nexrev",
         "name": "nexus-rootfs",
-        "version": "0.3.10+20261213T150923",
+        "version": "0.3.11+20261213T154627",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -19,9 +19,9 @@
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.10/nexus-rootfs-0.3.10.swu",
-          "sha256": "f4c4906cbd00e942c6c01848b1846495fcf6f23e04354bcd4247d57da05697f8",
-          "sizeBytes": 775680
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.11/nexus-rootfs-0.3.11.swu",
+          "sha256": "900d592f05089259963bc0414f9e6c0b53a2fc2613a200088cfce6e58c64c752",
+          "sizeBytes": 774656
         },
         "stepHandler": {
           "name": "nx_fw_a55",
