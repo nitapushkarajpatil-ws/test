@@ -1,15 +1,15 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.15",
-    "sequence": 28,
-    "releaseDate": "2026-12-13",
-    "notes": "A55 rootfs 0.3.12: adds vim and the nx-fw-update stale-install fix; squashfs+verity zchunk delta from 0.3.11 (timing test)",
+    "releaseId": "nexrev-fleet-2026.12.16",
+    "sequence": 29,
+    "releaseDate": "2026-12-15",
+    "notes": "A55 rootfs 0.3.13: version bump only; squashfs+verity zchunk delta from 0.3.12, downloaded over LTE (ppp0) timing test",
     "components": [
       {
         "component": "a55_rootfs",
         "provider": "nexrev",
         "name": "nexus-rootfs",
-        "version": "0.3.12+20261213T161941",
+        "version": "0.3.13+20261215T154912",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -19,8 +19,8 @@
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.12/nexus-rootfs-0.3.12.swu",
-          "sha256": "15ff2976ff92d12b173cf5c644bf2764fdcccf90badee5852c12daa34fad928b",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.13/nexus-rootfs-0.3.13.swu",
+          "sha256": "da47046a8ea9b9b09cfee57d3ecb30c1d9555ae69edfbc80a66fb233b9dc7c96",
           "sizeBytes": 798720
         },
         "stepHandler": {
