@@ -228,7 +228,9 @@ All succeed -> `last_update.json` (`rolled_back`), state removed -> IDLE, exit 1
 What happens to the release depends on the class of the failure that caused
 the rollback: TRANSIENT (including a power loss) -> **not** marked failed, the
 verified downloads stay in `downloads/` and the service tries again later;
-RELEASE_FATAL -> marked failed in `releases.json`, downloads removed.
+RELEASE_FATAL -> marked failed in `releases.json`; the verified downloads stay
+too, so a `--retry` of the same release reuses them (after the same size +
+sha256 check) instead of downloading them again.
 If the rolled-back rootfs was already running (`bootedNew`), a reboot is needed
 to get back to the old one. In an automatic run (boot check / update service)
 the configured `reboot_command` runs; otherwise a message says so.
@@ -388,7 +390,7 @@ separately from MCU images on that hardware.
 | `last_update.json` | result of the last update (`committed` / `rolled_back` / `recovery_failed` / `partial_irreversible`), versions, reason, failure record, every step with its duration | kept |
 | `update.log` (`.1`) | every run, including handler output and boot checks; rotated at 1 MiB | kept |
 | `manifest.json(.sig)` | last verified manifest (used by `--status`) | kept |
-| `downloads/` | verified images of the update in progress (and `.part` + `.part.etag` of an interrupted download) | kept after a TRANSIENT failure for the next attempt; removed after a commit or a RELEASE_FATAL failure |
+| `downloads/` | verified images of the update in progress (and `.part` + `.part.etag` of an interrupted download) | kept after a failed attempt (TRANSIENT or RELEASE_FATAL) and reused only if size + sha256 still match; removed after a commit, or when the next download plan does not need them |
 | `logs/<releaseId>/` | per-step logs `<component>.<step>.<attempt>.log` (HANDLERS.md) | last 5 releases, max 20 MiB |
 | `installed.json` | releaseId + installed version per component (R5) | kept |
 | `poll_interval`, `user_input`, `abort` | written by the user (README.md, "Update service") | `abort` deleted once handled |

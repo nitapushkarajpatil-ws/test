@@ -1874,9 +1874,12 @@ int Updater::unwind(State& st, Failure why, bool automatic) {
     if (aborted) mark_failed(st, make_failure(FailureClass::Transient, "ABORTED_BY_USER", "aborted by the user"), false);
     keep_handler_scripts(st, false);
     remove_state(paths_.state_file);
-    if (fatal) {
-        clean_downloads();
-    } else if (!aborted) {
+    // Verified downloads are kept after a RELEASE_FATAL failure too: a --retry
+    // (or a manifest replay) of the same release reuses them only if they still
+    // match size + sha256 (R10), instead of fetching them again -- minutes per
+    // MB over LTE. They go with the next commit, or when the next download plan
+    // does not need them (prune_downloads).
+    if (!fatal && !aborted) {
         release_retry_ = true;  // TRANSIENT: the service tries this release again (backoff)
     }
     show_pipeline(st, aborted ? "aborted" : any_kept ? "partially rolled back" : "rolled back");

@@ -108,9 +108,13 @@ Failing Release Is Rolled Back Once And Not Retried Until Retry
     Device Should Be Unchanged
     Run Updater    --status
     Output Should Contain    FAILED nexrev-fleet-test-50
+    ${files}=    Downloaded Files
+    Should Not Be Empty    ${files}    verified downloads are kept after a RELEASE_FATAL rollback
     Run Updater    --retry
     Exit Code Should Be    0
     Wait Until Keyword Succeeds    30s    0.5s    Rolled Back Twice
+    ${n}=    Count In Service Output    artifact cached, SHA ok
+    Should Be True    ${n} >= 1    the retry reused the kept downloads instead of fetching them again
 
 Rootfs Release Reboots Then Commits After The Boot Check
     [Tags]    rootfs    reboot
