@@ -1,0 +1,37 @@
+{
+  "url": "https://raw.githubusercontent.com/<org>/<repo>/main/fota/current/manifest.json",
+  "ca_bundle": "",
+
+  "health_check": "/etc/nexrev/health_check",
+  "health_check_timeout_s": 300,
+  "health_check_interval_s": 15,
+
+  "boot_check_max_attempts": 3,
+  "reboot_command": "systemctl reboot",
+  "reboot_policy": "immediate",
+  "user_input_timeout_s": 3600,
+
+  "poll_interval_s": 60,
+  "poll_jitter_s": 0,
+
+  "irreversible_components": ["nrf91_app"],
+
+  "timeouts": {
+    "install": 2400,
+    "health_check": 60
+  },
+  "stall_timeouts": {},
+  "kill_grace_s": 15,
+  "download_stall_timeout_s": 30,
+
+  "retry": {
+    "base_s": 5,
+    "cap_s": 120,
+    "max_attempts": 4,
+    "release_retry_cap_s": 3600,
+    "publish_window_s": 1800,
+    "circuit_breaker_releases": 3
+  },
+  "step_logs": { "keep_releases": 5, "max_total_mib": 20 },
+  "debug_handlers": false
+}

@@ -1,0 +1,103 @@
+{
+  "_comment": "Voice-over for demo/recordings/recording-1.mp4 (detailed). Each segment: source video in/out (s), narration. Video between segments is cut. Text is written for the TTS.",
+  "video": "recordings/recording-1.mp4",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "segments": [
+    {
+      "in": 0,
+      "out": 13,
+      "text": "This is the V2 firmware over the air demo, on an i M X ninety-three board. On the left, the demo script runs on the host. It publishes manifests to the update server, a GitHub repository, sends every command to the board over S S H, and checks each expected log line with a green tick. On the right is the live log of the update agent on the board."
+    },
+    {
+      "in": 13,
+      "out": 22,
+      "text": "Use case one: an idle device. The board is on release sequence twenty one. The agent records what is installed in installed dot json, under slash data slash nexrev: A fifty-five root file system zero point three point eight, and M thirty-three firmware one point oh point one. The N R F ninety-one modem is not managed by this release for this board."
+    },
+    {
+      "in": 22,
+      "out": 41,
+      "text": "To check right now instead of waiting for the timer, the script creates an empty trigger file, check underscore now, in the same directory. The agent fetches the manifest. Its sequence, twenty one, equals the installed sequence. Each component is then evaluated in two stages. Compatibility: the board's hardware model, nexrev tri card full, is a device property, read from a file under slash data slash nexrev slash props, and compared with each component's list of models. The N R F ninety-one targets other models, so it is skipped. Then versions: the A fifty-five and M thirty-three are already at the manifest's version. So: no action, nothing downloaded."
+    },
+    {
+      "in": 41,
+      "out": 61,
+      "text": "This is the manifest: manifest dot json under fota slash current in the repository. The header has the release I D, date, notes, and the sequence, a number that only goes up and decides whether a release is new. Then one block per component, each with a version; a compatibility list of hardware models; the firmware U R L, pinned by SHA two fifty-six and size; the step handler that installs it, pinned the same way; and reboot required. New manifests are generated from the previous one by a tool that computes the hashes and sizes from the files."
+    },
+    {
+      "in": 61,
+      "out": 82,
+      "text": "Each component has a step handler: a script the agent downloads, verifies, and runs in fixed steps: check, install, apply, verify, commit, and rollback on failure. The A fifty-five handler writes the root file system into the inactive slot. The M thirty-three handler loads new firmware into the M thirty-three core and confirms the version it reports. The N R F ninety-one handler updates the modem. Handlers are versioned like firmware, so install logic can be fixed without a new root file system."
+    },
+    {
+      "in": 82,
+      "out": 101,
+      "text": "Use case two: the polling interval. It is a file on the board, poll underscore interval, in seconds: ten to nine hundred, or minus one. Without it, the config default of sixty applies. We write thirty, and the agent applies it live: no restart, next check in thirty seconds."
+    },
+    {
+      "in": 101,
+      "out": 116,
+      "text": "An invalid value, one second, is rejected, and the current interval is kept."
+    },
+    {
+      "in": 116,
+      "out": 130,
+      "text": "Minus one pauses updates: no more manifest fetches. An update that is already running would still finish; only new checks stop."
+    },
+    {
+      "in": 130,
+      "out": 146,
+      "text": "While paused, we publish release sequence twenty four, the first manifest update. The diff shows what changed: the header, the M thirty-three version from one point oh point one to one point oh point two with its new file, and the N R F ninety-one, now disabled by a new field, enabled false. Publishing means copying this file over manifest dot json, committing, and pushing."
+    },
+    {
+      "in": 383,
+      "out": 405,
+      "text": "GitHub's cache takes a few minutes to serve it, so that wait is cut. Sequence twenty four is now live, yet the paused board fetches nothing."
+    },
+    {
+      "in": 433,
+      "out": 456,
+      "text": "Next, we reboot the board while paused. The log on the right reconnects when it is back."
+    },
+    {
+      "in": 488,
+      "out": 503,
+      "text": "After the reboot, the agent reads the file again and is still paused: the setting is on the persistent data partition."
+    },
+    {
+      "in": 528,
+      "out": 547,
+      "text": "Back to thirty seconds. Updates resume with an immediate check, which picks up sequence twenty four."
+    },
+    {
+      "in": 547,
+      "out": 591,
+      "text": "Use case three: updating a single component. Sequence twenty four, previous twenty one. The A fifty-five is already at its version, and the N R F ninety-one is disabled, so nothing is downloaded for either. Only the M thirty-three is selected, one point oh point one to one point oh point two. Its firmware is downloaded and its SHA two fifty-six verified. A debug setting, hold after download, waits twenty seconds here, as a window for a later reboot use case. Then the M thirty-three handler installs it. Reboot required is false, so after a health check the release is committed without a reboot. Installed dot json now records sequence twenty four."
+    },
+    {
+      "in": 591,
+      "out": 601,
+      "text": "Use case four: hardware targeting. Sequence twenty five changes only the M thirty-three: version one point oh point three, and a compatibility list with a single model, the Comms card."
+    },
+    {
+      "in": 690,
+      "out": 732,
+      "text": "The board is a Tri-card, so the M thirty-three is skipped with a hardware model mismatch. No component applies: nothing is downloaded, and the release is not recorded as installed. Last update dot json records it as last seen, so the device reports seeing sequence twenty five while staying on twenty four."
+    },
+    {
+      "in": 732,
+      "out": 776,
+      "text": "Now we change a variable on the target: the hardware model property becomes the Comms card. The manifest is unchanged, but a property change makes the agent evaluate it again. The M thirty-three is now compatible and updated to one point oh point three, while the A fifty-five, which targets only Tri-cards, is skipped."
+    },
+    {
+      "in": 776,
+      "out": 790,
+      "text": "Then the property is set back to the Tri-card."
+    },
+    {
+      "in": 790,
+      "out": 827,
+      "text": "Finally, what the device reports: the installed release, sequence twenty five, and each component's version. The M thirty-three line notes that this release doesn't target a Tri-card. Last update dot json holds the result: committed, the from and to versions, and the last release seen. Every check passed. The reboot and power-loss use cases need a new A fifty-five image, and will follow."
+    }
+  ]
+}

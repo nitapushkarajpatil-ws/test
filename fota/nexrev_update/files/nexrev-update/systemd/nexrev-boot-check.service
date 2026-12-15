@@ -1,0 +1,25 @@
+# Finishes or undoes an update that was in progress when the device rebooted
+# (planned reboot after a rootfs update, power loss, watchdog...). With no
+# update in progress it exits immediately. See docs/STATE_MACHINE.md.
+[Unit]
+Description=nexrev update boot check
+After=local-fs.target systemd-udevd.service
+RequiresMountsFor=/var/lib/nexrev
+Before=nexrev-update.service
+# Start your services that talk to the nRF91 / nRF52 only after this check,
+# so they never see a half-rolled-back MCU, e.g.:
+# Before=tricard-app.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nexrev_update --boot-check
+RemainAfterExit=yes
+# A rollback may reflash a full modem image: allow plenty of time.
+TimeoutStartSec=30min
+# 1 = an interrupted update was rolled back cleanly; that is not a unit failure.
+SuccessExitStatus=1
+# A running handler step is never killed on shutdown (see nexrev-update.service).
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

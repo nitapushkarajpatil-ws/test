@@ -1,0 +1,35 @@
+# The firmware update service: checks the manifest URL every
+# /data/nexrev/poll_interval seconds and updates the device when a new release applies to it. Also
+# finishes updates in progress: health check + commit after a rootfs reboot,
+# and the reboot itself (reboot_policy). See docs/README.md ("Update service").
+[Unit]
+Description=nexrev firmware update service
+Requires=nexrev-boot-check.service
+After=nexrev-boot-check.service network-online.target
+Wants=network-online.target
+
+[Service]
+# The updater tells systemd when it is ready and what it is doing
+# (`systemctl status nexrev-update` shows e.g. "nrf91_app apply 63% upload (01:14)").
+Type=notify
+NotifyAccess=main
+# The updater pings the watchdog from all its loops (also while a handler
+# step or a download runs); if it hangs, systemd restarts it and the update
+# continues from state.json.
+WatchdogSec=10min
+# Command line options, e.g. NEXREV_UPDATE_ARGS="--jitter 10"
+EnvironmentFile=-/etc/default/nexrev-update
+ExecStart=/usr/sbin/nexrev_update --daemon $NEXREV_UPDATE_ARGS
+Restart=always
+RestartSec=30
+# On stop, only the updater gets SIGTERM: a running handler step (e.g. a
+# flash) is never killed. The step finishes, an update in progress is rolled
+# back, then the service exits -- allow time for that.
+KillMode=mixed
+TimeoutStopSec=30min
+# Live status: /run/nexrev/status.json (`nexrev_update --status` / `--follow`).
+RuntimeDirectory=nexrev
+RuntimeDirectoryPreserve=yes
+
+[Install]
+WantedBy=multi-user.target

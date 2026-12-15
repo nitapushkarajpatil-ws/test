@@ -1,0 +1,51 @@
+{
+  "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/manifest.json",
+  "ca_bundle": "",
+
+  "_comment_signature": "TEMPORARY (2026-11-23): manifest signature check off; remove to re-enable",
+  "require_signature": false,
+  "_comment_replay": "Development (R1): any manifest_<releaseId>.json copied to manifest.json on the server is applied, even with a lower sequence or after it failed",
+  "allow_manifest_replay": true,
+  "_comment_skip_verify": "Development switch: no get_version / commit step for these after apply",
+  "skip_verify_components": ["nrf91_app"],
+
+  "_comment_irreversible": "Can't be rolled back once applied (MCUboot downgrade prevention): applied LAST, after the rest is applied, rebooted and health-checked",
+  "irreversible_components": ["nrf91_app"],
+
+  "health_check": "/etc/nexrev/health_check",
+  "health_check_timeout_s": 300,
+  "health_check_interval_s": 15,
+
+  "boot_check_max_attempts": 3,
+  "reboot_command": "systemctl reboot",
+  "reboot_policy": "immediate",
+  "_comment_user_input": "After an update's reboot, /data/nexrev/user_input (enabled|waiting|continue|disabled) may pause it; this long at most",
+  "user_input_timeout_s": 3600,
+
+  "_comment_hold": "Development (D25): wait this long after every file is downloaded and verified, before installing (demo scene 7: reboot in this window)",
+  "hold_after_download_s": 20,
+
+  "_comment_poll": "Default only: the interval is read from /data/nexrev/poll_interval (10..900 s, or -1 = updates paused; watched). /data/nexrev/check_now = check once now",
+  "poll_interval_s": 60,
+  "poll_jitter_s": 0,
+
+  "_comment_timeouts": "Total limit per step, seconds. Steps not listed use the handler's own (capabilities) or the built-in default -- don't list apply/commit/abort/rollback here: nx_fw_a55 may wait up to 600 s for nx-fw-update's lock in them.",
+  "timeouts": {
+    "install": 2400,
+    "health_check": 60
+  },
+  "_comment_stall": "Max seconds without any output / progress line; defaults get_version 60, install 120, apply 180, rollback 180, commit/abort 60 (handlers may declare more).",
+  "stall_timeouts": {},
+  "kill_grace_s": 15,
+
+  "retry": {
+    "base_s": 5,
+    "cap_s": 120,
+    "max_attempts": 4,
+    "release_retry_cap_s": 3600,
+    "publish_window_s": 1800,
+    "circuit_breaker_releases": 3
+  },
+  "step_logs": { "keep_releases": 5, "max_total_mib": 20 },
+  "debug_handlers": false
+}

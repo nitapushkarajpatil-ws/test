@@ -1,0 +1,7 @@
+.DS_Store
+files/nexrev-update/build*/
+
+# demo: run logs, TTS venv and model files (~350 MB)
+demo/logs/
+demo/tts/
+demo/recordings/

@@ -1,0 +1,679 @@
+{
+ "_comment": "Voice-over with text markers for demo/recordings/recording-1.mp4. Segments: source video in/out (s); sentences: text for the TTS, optional mark (patterns to highlight, matched on letters/digits only), win (host = left window, target = right), pick (last = newest match, all).",
+ "video": "recordings/recording-1.mp4",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "segments": [
+  {
+   "in": 0,
+   "out": 13,
+   "sentences": [
+    {
+     "text": "This is the V2 firmware over the air demo, on an i M X ninety-three board.",
+     "mark": [
+      "V2 FOTA demo"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "On the left, the demo script runs on the host. It publishes manifests to the update server, a GitHub repository, sends every command to the board over S S H, and checks each expected log line with a green tick.",
+     "mark": [
+      "build machine"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "On the right is the live log of the update agent on the board."
+    }
+   ]
+  },
+  {
+   "in": 13,
+   "out": 22,
+   "sentences": [
+    {
+     "text": "Use case one: an idle device.",
+     "mark": [
+      "Scene 1"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The board is on release sequence twenty one.",
+     "mark": [
+      "seq 21)"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The agent records what is installed in installed dot json, under slash data slash nexrev: A fifty-five root file system zero point three point eight, and M thirty-three firmware one point oh point one.",
+     "mark": [
+      "a55_rootfs",
+      "installed.json"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "The N R F ninety-one modem is not managed by this release for this board.",
+     "mark": [
+      "nrf91_app"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 22,
+   "out": 41,
+   "sentences": [
+    {
+     "text": "To check right now instead of waiting for the timer, the script creates an empty trigger file, check underscore now, in the same directory.",
+     "mark": [
+      "touch /data/nexrev/check_now"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The agent fetches the manifest.",
+     "mark": [
+      "Manifest fetched"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "Its sequence, twenty one, equals the installed sequence.",
+     "mark": [
+      "manifest seq 21 = installed seq 21"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "Each component is then evaluated in two stages.",
+     "mark": [
+      "compatibility"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "Compatibility: the board's hardware model, nexrev tri card full, is a device property, read from a file under slash data slash nexrev slash props, and compared with each component's list of models.",
+     "mark": [
+      "hw_model=nexrev_tri_card_full, hw_rev"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "The N R F ninety-one targets other models, so it is skipped.",
+     "mark": [
+      "[nrf91_app] skipped"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "Then versions: the A fifty-five and M thirty-three are already at the manifest's version.",
+     "mark": [
+      "[a55_rootfs] skipped: already",
+      "[m33_fw] skipped: already"
+     ],
+     "win": "target",
+     "pick": "all"
+    },
+    {
+     "text": "So: no action, nothing downloaded.",
+     "mark": [
+      "no action"
+     ],
+     "win": "target",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 41,
+   "out": 61,
+   "sentences": [
+    {
+     "text": "This is the manifest: manifest dot json under fota slash current in the repository.",
+     "mark": [
+      "cat manifest_"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The header has the release I D, date, notes, and the sequence, a number that only goes up and decides whether a release is new."
+    },
+    {
+     "text": "Then one block per component, each with a version;",
+     "mark": [
+      "\"version\""
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "a compatibility list of hardware models;",
+     "mark": [
+      "\"compatibility\""
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "the firmware U R L, pinned by SHA two fifty-six and size;",
+     "mark": [
+      "\"url\"",
+      "\"sha256\"",
+      "\"sizeBytes\""
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "the step handler that installs it, pinned the same way;",
+     "mark": [
+      "\"stepHandler\""
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "and reboot required.",
+     "mark": [
+      "\"rebootRequired\""
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "New manifests are generated from the previous one by a tool that computes the hashes and sizes from the files."
+    }
+   ]
+  },
+  {
+   "in": 61,
+   "out": 82,
+   "sentences": [
+    {
+     "text": "Each component has a step handler: a script the agent downloads, verifies, and runs in fixed steps: check, install, apply, verify, commit, and rollback on failure.",
+     "mark": [
+      "step_handlers/"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "The A fifty-five handler writes the root file system into the inactive slot.",
+     "mark": [
+      "nx_fw_a55"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "The M thirty-three handler loads new firmware into the M thirty-three core and confirms the version it reports.",
+     "mark": [
+      "nx_fw_m33"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "The N R F ninety-one handler updates the modem.",
+     "mark": [
+      "nx_fw_nrf91"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "Handlers are versioned like firmware, so install logic can be fixed without a new root file system.",
+     "mark": [
+      "1.0.0/",
+      "1.0.1/"
+     ],
+     "win": "host",
+     "pick": "all"
+    }
+   ]
+  },
+  {
+   "in": 82,
+   "out": 101,
+   "sentences": [
+    {
+     "text": "Use case two: the polling interval.",
+     "mark": [
+      "Scene 1b"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "It is a file on the board, poll underscore interval, in seconds: ten to nine hundred, or minus one.",
+     "mark": [
+      "echo 30 > /data/nexrev/poll_interval"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Without it, the config default of sixty applies.",
+     "mark": [
+      "poll interval changed 60"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "We write thirty, and the agent applies it live: no restart, next check in thirty seconds.",
+     "mark": [
+      "next check in 30 s"
+     ],
+     "win": "target",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 101,
+   "out": 116,
+   "sentences": [
+    {
+     "text": "An invalid value, one second, is rejected, and the current interval is kept.",
+     "mark": [
+      "'1' rejected"
+     ],
+     "win": "target",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 119,
+   "out": 130,
+   "sentences": [
+    {
+     "text": "Minus one pauses updates: no more manifest fetches.",
+     "mark": [
+      "updates paused"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "An update that is already running would still finish; only new checks stop.",
+     "mark": [
+      "PAUSED (poll_interval -1)"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 130,
+   "out": 146,
+   "sentences": [
+    {
+     "text": "While paused, we publish release sequence twenty four, the first manifest update.",
+     "mark": [
+      "publish nexrev-fleet-2026.12.6"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The diff shows what changed: the header,",
+     "mark": [
+      "\"releaseId\": \"nexrev-fleet-2026.12.6\"",
+      "\"sequence\": 24"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "the M thirty-three version from one point oh point one to one point oh point two with its new file,",
+     "mark": [
+      "\"version\": \"1.0.1\"",
+      "\"version\": \"1.0.2\"",
+      "m33_fw/1.0.2"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "and the N R F ninety-one, now disabled by a new field, enabled false.",
+     "mark": [
+      "\"enabled\": false"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Publishing means copying this file over manifest dot json, committing, and pushing.",
+     "mark": [
+      "FOTA demo: activate"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 383,
+   "out": 405,
+   "sentences": [
+    {
+     "text": "GitHub's cache takes a few minutes to serve it, so that wait is cut.",
+     "mark": [
+      "server serves"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Sequence twenty four is now live, yet the paused board fetches nothing.",
+     "mark": [
+      "no manifest check while paused"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 444,
+   "out": 456,
+   "sentences": [
+    {
+     "text": "Next, we reboot the board while paused.",
+     "mark": [
+      "systemctl reboot"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The log on the right reconnects when it is back.",
+     "mark": [
+      "reconnecting"
+     ],
+     "win": "target",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 488,
+   "out": 503,
+   "sentences": [
+    {
+     "text": "After the reboot, the agent reads the file again and is still paused: the setting is on the persistent data partition.",
+     "mark": [
+      "still paused after the reboot"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 534,
+   "out": 547,
+   "sentences": [
+    {
+     "text": "Back to thirty seconds.",
+     "mark": [
+      "echo 30 > /data/nexrev/poll_interval"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Updates resume with an immediate check, which picks up sequence twenty four.",
+     "mark": [
+      "updates resumed"
+     ],
+     "win": "target",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 547,
+   "out": 591,
+   "sentences": [
+    {
+     "text": "Use case three: updating a single component.",
+     "mark": [
+      "Scene 4"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Sequence twenty four, previous twenty one.",
+     "mark": [
+      "manifest fetched: nexrev-fleet-2026.12.6"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The A fifty-five is already at its version, and the N R F ninety-one is disabled, so nothing is downloaded for either.",
+     "mark": [
+      "A55 skipped: already",
+      "nRF91 skipped: disabled"
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "Only the M thirty-three is selected, one point oh point one to one point oh point two.",
+     "mark": [
+      "M33 selected"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Its firmware is downloaded and its SHA two fifty-six verified.",
+     "mark": [
+      "M33 downloaded, SHA ok"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "A debug setting, hold after download, waits twenty seconds here, as a window for a later reboot use case.",
+     "mark": [
+      "hold_after_download_s"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Then the M thirty-three handler installs it.",
+     "mark": [
+      "M33 installed"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Reboot required is false, so after a health check the release is committed without a reboot.",
+     "mark": [
+      "[OTA-STATE] COMMITTED"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "Installed dot json now records sequence twenty four.",
+     "mark": [
+      "seq 24)"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 591,
+   "out": 601,
+   "sentences": [
+    {
+     "text": "Use case four: hardware targeting."
+    },
+    {
+     "text": "Sequence twenty five changes only the M thirty-three: version one point oh point three, and a compatibility list with a single model, the Comms card.",
+     "mark": [
+      "\"version\": \"1.0.3\"",
+      "comms_card"
+     ],
+     "win": "host",
+     "pick": "all"
+    }
+   ]
+  },
+  {
+   "in": 697,
+   "out": 732,
+   "sentences": [
+    {
+     "text": "The board is a Tri-card, so the M thirty-three is skipped with a hardware model mismatch.",
+     "mark": [
+      "M33 skipped: hw_model mismatch"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "No component applies: nothing is downloaded, and the release is not recorded as installed.",
+     "mark": [
+      "nothing downloaded"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Last update dot json records it as last seen, so the device reports seeing sequence twenty five while staying on twenty four.",
+     "mark": [
+      "\"sequence\": 25",
+      "seq 24)"
+     ],
+     "win": "host",
+     "pick": "all"
+    }
+   ]
+  },
+  {
+   "in": 732,
+   "out": 776,
+   "sentences": [
+    {
+     "text": "Now we change a variable on the target: the hardware model property becomes the Comms card.",
+     "mark": [
+      "echo nexrev_comms_card"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The manifest is unchanged, but a property change makes the agent evaluate it again.",
+     "mark": [
+      "hw_model=nexrev_comms_card"
+     ],
+     "win": "target",
+     "pick": "last"
+    },
+    {
+     "text": "The M thirty-three is now compatible and updated to one point oh point three,",
+     "mark": [
+      "M33 selected"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "while the A fifty-five, which targets only Tri-cards, is skipped.",
+     "mark": [
+      "A55 skipped: hw_model mismatch"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 776,
+   "out": 790,
+   "sentences": [
+    {
+     "text": "Then the property is set back to the Tri-card.",
+     "mark": [
+      "echo nexrev_tri_card_full"
+     ],
+     "win": "host",
+     "pick": "last"
+    }
+   ]
+  },
+  {
+   "in": 790,
+   "out": 827,
+   "sentences": [
+    {
+     "text": "Finally, what the device reports: the installed release, sequence twenty five, and each component's version.",
+     "mark": [
+      "seq 25)"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The M thirty-three line notes that this release doesn't target a Tri-card.",
+     "mark": [
+      "not in this release"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "Last update dot json holds the result: committed, the from and to versions, and the last release seen.",
+     "mark": [
+      "\"result\": \"committed\"",
+      "\"fromVersion\"",
+      "\"toVersion\"",
+      "\"lastSeen\""
+     ],
+     "win": "host",
+     "pick": "all"
+    },
+    {
+     "text": "Every check passed.",
+     "mark": [
+      "installed: nexrev-fleet-2026.12.7 seq 25"
+     ],
+     "win": "host",
+     "pick": "last"
+    },
+    {
+     "text": "The reboot and power-loss use cases need a new A fifty-five image, and will follow."
+    }
+   ]
+  }
+ ]
+}
