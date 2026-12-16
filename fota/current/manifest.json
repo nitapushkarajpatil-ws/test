@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.18",
-    "sequence": 31,
+    "releaseId": "nexrev-fleet-2026.12.19",
+    "sequence": 32,
     "releaseDate": "2026-12-16",
-    "notes": "Full test step 2: nRF91 Serial Modem app v2.1.1 (security-counter MCUboot, counter 1), handler nx_fw_nrf91 1.1.0; A55 stays 0.3.14",
+    "notes": "Full test step 3: M33 firmware 1.0.4 (version bump) for the tri-card board; A55 0.3.14 and nRF91 v2.1.1 unchanged",
     "components": [
       {
         "component": "a55_rootfs",
@@ -63,15 +63,18 @@
         "component": "m33_fw",
         "provider": "nexrev",
         "name": "cargt-m33-command-demo",
-        "version": "1.0.3",
+        "version": "1.0.4",
         "compatibility": [
+          {
+            "hw_model": "nexrev_tri_card_full"
+          },
           {
             "hw_model": "nexrev_comms_card"
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.3/cargt_m33_command_demo-1.0.3.elf",
-          "sha256": "6eb29c5af8ad965eb414467241489a3e0274c062fa35558c0be072d5936f6bfe",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.4/cargt_m33_command_demo-1.0.4.elf",
+          "sha256": "a45a525ed1a8be5f30b8d27031b0905c2f110d14e4de6bb62ec450673eb35e9f",
           "sizeBytes": 88600
         },
         "stepHandler": {
