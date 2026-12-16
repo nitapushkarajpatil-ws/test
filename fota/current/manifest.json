@@ -1,15 +1,15 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.16",
-    "sequence": 29,
-    "releaseDate": "2026-12-15",
-    "notes": "A55 rootfs 0.3.13: version bump only; squashfs+verity zchunk delta from 0.3.12, downloaded over LTE (ppp0) timing test",
+    "releaseId": "nexrev-fleet-2026.12.17",
+    "sequence": 30,
+    "releaseDate": "2026-12-16",
+    "notes": "Full test step 1: A55 rootfs 0.3.14 (version bump), squashfs+verity zchunk delta from 0.3.13, downloaded over LTE (ppp0)",
     "components": [
       {
         "component": "a55_rootfs",
         "provider": "nexrev",
         "name": "nexus-rootfs",
-        "version": "0.3.13+20261215T154912",
+        "version": "0.3.14+20261216T044708",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -19,8 +19,8 @@
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.13/nexus-rootfs-0.3.13.swu",
-          "sha256": "da47046a8ea9b9b09cfee57d3ecb30c1d9555ae69edfbc80a66fb233b9dc7c96",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.14/nexus-rootfs-0.3.14.swu",
+          "sha256": "c94baa3d6a2b5f1e9d094239ce8769c1cc9cc26196da91f67b0ff13c36701f63",
           "sizeBytes": 798720
         },
         "stepHandler": {
