@@ -1,9 +1,9 @@
 {
   "release": {
-    "releaseId": "nexrev-fleet-2026.12.17",
-    "sequence": 30,
+    "releaseId": "nexrev-fleet-2026.12.18",
+    "sequence": 31,
     "releaseDate": "2026-12-16",
-    "notes": "Full test step 1: A55 rootfs 0.3.14 (version bump), squashfs+verity zchunk delta from 0.3.13, downloaded over LTE (ppp0)",
+    "notes": "Full test step 2: nRF91 Serial Modem app v2.1.1 (security-counter MCUboot, counter 1), handler nx_fw_nrf91 1.1.0; A55 stays 0.3.14",
     "components": [
       {
         "component": "a55_rootfs",
@@ -36,7 +36,7 @@
         "component": "nrf91_app",
         "provider": "nexrev",
         "name": "nrf91-serial-modem-app",
-        "version": "v2.0.2",
+        "version": "v2.1.1",
         "compatibility": [
           {
             "hw_model": "nexrev_tri_card_full"
@@ -46,19 +46,18 @@
           }
         ],
         "firmware": {
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/nrf91_app/2.0.2/sm2-click-app-2.0.2.signed.bin",
-          "sha256": "a7018fd0230e47ea7478be07f83278f475fa20da38237c0ea5ff4e75bbfb2305",
-          "sizeBytes": 319096
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/nrf91_app/2.1.1/sm2-click-app-2.1.1-sc1.signed.bin",
+          "sha256": "03acc65463106b7b9ff5baea69e0e3396dc68b1934ad34d1e5a92f533fec1a9d",
+          "sizeBytes": 319108
         },
         "stepHandler": {
           "name": "nx_fw_nrf91",
-          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_nrf91/1.0.1/nx_fw_nrf91.sh",
-          "sha256": "49267a54201d73af571d521bca8cb47260cdc837ae70919ef9f47b2e8c64ef7a",
-          "sizeBytes": 10026,
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_nrf91/1.1.0/nx_fw_nrf91.sh",
+          "sha256": "8d9527b8725703d4dc067a18ada8cd89b42da4e256162d3cf33c35bb27829230",
+          "sizeBytes": 11839,
           "needsRollbackImage": false
         },
-        "rebootRequired": false,
-        "enabled": false
+        "rebootRequired": false
       },
       {
         "component": "m33_fw",

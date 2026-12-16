@@ -1,0 +1,88 @@
+{
+  "release": {
+    "releaseId": "nexrev-fleet-2026.12.18",
+    "sequence": 31,
+    "releaseDate": "2026-12-16",
+    "notes": "Full test step 2: nRF91 Serial Modem app v2.1.1 (security-counter MCUboot, counter 1), handler nx_fw_nrf91 1.1.0; A55 stays 0.3.14",
+    "components": [
+      {
+        "component": "a55_rootfs",
+        "provider": "nexrev",
+        "name": "nexus-rootfs",
+        "version": "0.3.14+20261216T044708",
+        "compatibility": [
+          {
+            "hw_model": "nexrev_tri_card_full"
+          },
+          {
+            "hw_model": "nexrev_tri_card_mini"
+          }
+        ],
+        "firmware": {
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/a55_rootfs/0.3.14/nexus-rootfs-0.3.14.swu",
+          "sha256": "c94baa3d6a2b5f1e9d094239ce8769c1cc9cc26196da91f67b0ff13c36701f63",
+          "sizeBytes": 798720
+        },
+        "stepHandler": {
+          "name": "nx_fw_a55",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_a55/1.0.1/nx_fw_a55.sh",
+          "sha256": "70518ef6bbbc9a8eca7faa2c80241afec80df3cde915d46b9e9eb684f540f56d",
+          "sizeBytes": 14038,
+          "needsRollbackImage": false
+        },
+        "rebootRequired": true
+      },
+      {
+        "component": "nrf91_app",
+        "provider": "nexrev",
+        "name": "nrf91-serial-modem-app",
+        "version": "v2.1.1",
+        "compatibility": [
+          {
+            "hw_model": "nexrev_tri_card_full"
+          },
+          {
+            "hw_model": "nexrev_tri_card_mini"
+          }
+        ],
+        "firmware": {
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/nrf91_app/2.1.1/sm2-click-app-2.1.1-sc1.signed.bin",
+          "sha256": "03acc65463106b7b9ff5baea69e0e3396dc68b1934ad34d1e5a92f533fec1a9d",
+          "sizeBytes": 319108
+        },
+        "stepHandler": {
+          "name": "nx_fw_nrf91",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_nrf91/1.1.0/nx_fw_nrf91.sh",
+          "sha256": "8d9527b8725703d4dc067a18ada8cd89b42da4e256162d3cf33c35bb27829230",
+          "sizeBytes": 11839,
+          "needsRollbackImage": false
+        },
+        "rebootRequired": false
+      },
+      {
+        "component": "m33_fw",
+        "provider": "nexrev",
+        "name": "cargt-m33-command-demo",
+        "version": "1.0.3",
+        "compatibility": [
+          {
+            "hw_model": "nexrev_comms_card"
+          }
+        ],
+        "firmware": {
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/firmware/m33_fw/1.0.3/cargt_m33_command_demo-1.0.3.elf",
+          "sha256": "6eb29c5af8ad965eb414467241489a3e0274c062fa35558c0be072d5936f6bfe",
+          "sizeBytes": 88600
+        },
+        "stepHandler": {
+          "name": "nx_fw_m33",
+          "url": "https://raw.githubusercontent.com/nitapushkarajpatil-ws/test/main/fota/current/step_handlers/nx_fw_m33/1.0.0/nx_fw_m33.sh",
+          "sha256": "26092a7e21747f4358575abe1e85bc0572c90280db4279e2980934753d2d3914",
+          "sizeBytes": 10220,
+          "needsRollbackImage": false
+        },
+        "rebootRequired": false
+      }
+    ]
+  }
+}
